@@ -1,10 +1,14 @@
+import os
+from dotenv import load_dotenv
 from fastapi import FastAPI, Depends, HTTPException, Header
 from pydantic import BaseModel
 from sqlalchemy import create_engine, Column, Integer, String
 from sqlalchemy.orm import sessionmaker, declarative_base
 
+load_dotenv()
+
 # --- Database setup ---
-DATABASE_URL = "postgresql://postgres.xchgvdyuxibxldbcetus:y4b%24mW6WEm4fxCT@aws-1-ap-south-1.pooler.supabase.com:5432/postgres"
+DATABASE_URL = os.getenv("DATABASE_URL")
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(bind=engine)
 Base = declarative_base()
@@ -28,7 +32,7 @@ class Lead(BaseModel):
     source: str
 
 # --- Auth setup ---
-API_KEY = "mysecret123"
+API_KEY = os.getenv("API_KEY")
 
 def verify_api_key(x_api_key: str = Header(...)):
     if x_api_key != API_KEY:
